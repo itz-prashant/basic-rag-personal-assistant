@@ -1,0 +1,14 @@
+services:
+  pg_vector:
+    image: "pgvector/pgvector:pg18-trixie"
+    ports:
+      - 5433:5432
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=root
+      - POSTGRES_DB=my_vector_db
+    volumes:
+      - my_pg_vector_data:/val/lib/postgresql/data
+
+volumes:
+  my_pg_vector_data:
